@@ -198,7 +198,7 @@ class RapidocRenderPlugin(OpenAPIRenderPlugin):
     def __init__(
         self,
         *,
-        version: str = "9.3.4",
+        version: str = "15.2.0",
         js_url: str | None = None,
         path: str | Sequence[str] = "/rapidoc",
         **kwargs: Any,
@@ -253,7 +253,7 @@ class RapidocRenderPlugin(OpenAPIRenderPlugin):
             {self.favicon}
             <meta charset="utf-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <script src="{self.js_url}" crossorigin></script>
+            <script type="module" src="{self.js_url}" crossorigin></script>
             {self.style}
           </head>
         """

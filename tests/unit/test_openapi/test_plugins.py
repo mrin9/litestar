@@ -27,6 +27,22 @@ def test_rapidoc_csrf() -> None:
         assert rapidoc_fragment in resp.text
 
 
+def test_rapidoc_loads_bundle_as_module() -> None:
+    # rapidoc-min.js is an ES module since RapiDoc 10; a classic <script> fails on its `export`
+    app = Litestar(
+        openapi_config=OpenAPIConfig(
+            title="Litestar Example",
+            version="0.0.1",
+            render_plugins=[RapidocRenderPlugin()],
+        ),
+    )
+
+    with TestClient(app=app) as client:
+        resp = client.get("/schema/rapidoc")
+        assert resp.status_code == 200
+        assert '<script type="module" src="https://unpkg.com/rapidoc@15.2.0/dist/rapidoc-min.js"' in resp.text
+
+
 def test_swagger_ui_csrf() -> None:
     app = Litestar(
         csrf_config=CSRFConfig(secret="litestar"),

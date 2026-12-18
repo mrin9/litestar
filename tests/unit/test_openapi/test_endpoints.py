@@ -66,7 +66,7 @@ def test_default_stoplight_elements_cdn_urls(
 def test_default_rapidoc_elements_cdn_urls(
     person_controller: Type[Controller], pet_controller: Type[Controller], config: OpenAPIConfig
 ) -> None:
-    default_rapidoc_version = "9.3.4"
+    default_rapidoc_version = "15.2.0"
     default_rapidoc_bundles = [f"https://unpkg.com/rapidoc@{default_rapidoc_version}/dist/rapidoc-min.js"]
     with create_test_client([person_controller, pet_controller], openapi_config=config) as client:
         response = client.get("/schema/rapidoc")

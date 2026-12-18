@@ -40,7 +40,7 @@ class OpenAPIController(Controller):
     """SwaggerUI version to download from the CDN."""
     stoplight_elements_version: str = "7.7.18"
     """StopLight Elements version to download from the CDN."""
-    rapidoc_version: str = "9.3.4"
+    rapidoc_version: str = "15.2.0"
     """RapiDoc version to download from the CDN."""
     favicon_url: str = ""
     """URL to download a favicon from."""
@@ -498,7 +498,7 @@ class OpenAPIController(Controller):
             {self.favicon}
             <meta charset="utf-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <script src="{self.rapidoc_js_url}" crossorigin></script>
+            <script type="module" src="{self.rapidoc_js_url}" crossorigin></script>
             <style>{self.style}</style>
           </head>
         """
